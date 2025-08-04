@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>لوحة تصدير التمور المصرية —  </title>
+
+    <!-- Bootstrap RTL -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <!-- DataTables + Buttons -->
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+    <link href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.bootstrap5.min.css" rel="stylesheet">
+    <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Font Cairo -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: linear-gradient(135deg, #0a0f12, #0c1215);
+            --panel: rgba(15, 21, 24, 0.85);
+            --panel-2: rgba(12, 18, 21, 0.9);
+            --text: #f2fbfd;
+            --muted: #9ec2cc;
+            --brand: #00f0b5;
+            --brand2: #ffd166;
+            --accent: #a78bfa;
+            --accent2: #ff4d6d;
+            --line: rgba(29, 46, 54, 0.6);
+            --chip: rgba(20, 30, 34, 0.8);
+            --glow: 0 0 15px rgba(32, 227, 178, 0.3);
+            --eu: #3498db;     /* أزرق أوروبي */
+            --gcc: #e74c3c;    /* أحمر الخليج */
+            --sea: #2ecc71;    /* أخضر جنوب شرق آسيا */
+            --ma: #9b59b6;     /* بنفسجي المغرب */
+            --us: #f39c12;     /* برتقالي أمريكا */
+            --tr: #1abc9c;     /* فيروزي تركيا */
+            --in: #e67e22;     /* برتقالي هندي */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Cairo', system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            padding-bottom: 20px;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: #9ee6ff;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--brand);
+            text-shadow: var(--glow);
+        }
+
+        /* Topbar with Glassmorphism effect */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10, 16, 18, 0.75);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .brand {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: conic-gradient(from 140deg, var(--brand), var(--brand2), var(--accent), var(--brand));
+            box-shadow: var(--glow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo i {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .brand h1 {
+            font-size: 20px;
+            margin: 0;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--brand), var(--brand2));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .sub {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 3px;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 20px;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Modern sidebar with icons */
+        .side {
+            position: sticky;
+            top: 80px;
+            align-self: start;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .side h3 {
+            font-size: 16px;
+            color: #bfe7e6;
+            margin: 10px 8px 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .navlink {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            border-radius: 12px;
+            color: #d1eef0;
+            text-decoration: none;
+            border: 1px solid transparent;
+            margin-bottom: 8px;
+            transition: all 0.3s ease;
+            background: rgba(15, 30, 40, 0.4);
+        }
+
+        .navlink i {
+            font-size: 18px;
+            width: 24px;
+            text-align: center;
+        }
+
+        .navlink:hover {
+            background: rgba(16, 27, 31, 0.7);
+            border-color: rgba(34, 52, 60, 0.5);
+            transform: translateX(-5px);
+        }
+
+        .navlink.active {
+            background: linear-gradient(90deg, rgba(14, 44, 40, 0.8), rgba(36, 99, 86, 0.6));
+            border-color: #246356;
+            color: #d7fff7;
+            box-shadow: 0 0 15px rgba(0, 240, 181, 0.2);
+        }
+
+        /* Content sections */
+        .content {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        section {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 20px;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        section h2 {
+            margin: 0 0 15px 0;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--brand);
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        section h2 i {
+            font-size: 24px;
+        }
+
+        /* KPIs with modern cards */
+        .kpis {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .kpi {
+            background: rgba(12, 20, 23, 0.8);
+            border: 1px solid rgba(34, 49, 58, 0.5);
+            border-radius: 16px;
+            padding: 15px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .kpi:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            border-color: var(--brand);
+        }
+
+        .kpi .stat {
+            font-size: 24px;
+            font-weight: 800;
+            margin: 10px 0;
+            color: var(--brand2);
+        }
+
+        .bar {
+            height: 10px;
+            background: rgba(20, 32, 38, 0.7);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 15px;
+        }
+
+        .bar > span {
+            display: block;
+            height: 100%;
+            background: linear-gradient(90deg, var(--brand), var(--brand2));
+            border-radius: 999px;
+        }
+
+        .pill {
+            display: inline-flex;
+            gap: 8px;
+            align-items: center;
+            padding: 5px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(43, 58, 52, 0.6);
+            background: rgba(15, 28, 31, 0.7);
+            font-size: 13px;
+            color: #d2fff6;
+            backdrop-filter: blur(5px);
+        }
+
+        .row-gap {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .chip {
+            padding: 8px 15px;
+            border-radius: 999px;
+            background: var(--chip);
+            border: 1px solid rgba(34, 50, 58, 0.6);
+            color: #e0f8ff;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .chip:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .chip.active {
+            background: linear-gradient(90deg, rgba(17, 42, 36, 0.8), rgba(47, 111, 95, 0.6));
+            border-color: #2f6f5f;
+            color: #caffe7;
+            box-shadow: 0 0 15px rgba(0, 240, 181, 0.2);
+        }
+
+        .note {
+            border-left: 4px solid #2a6b57;
+            background: rgba(14, 25, 22, 0.6);
+            padding: 12px;
+            border-radius: 8px;
+            margin: 10px 0;
+            backdrop-filter: blur(5px);
+        }
+
+        .gantt {
+            display: grid;
+            grid-template-columns: 200px repeat(8, 1fr);
+            gap: 8px;
+            align-items: center;
+        }
+
+        .gantt .h {
+            color: #96bfc2;
+            font-size: 13px;
+            text-align: center;
+            padding: 5px;
+        }
+
+        .gantt .row {
+            display: contents;
+        }
+
+        .gantt .task {
+            height: 16px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #1aa983, #ffd166);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .muted {
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        .btn-ghost {
+            background: rgba(15, 28, 31, 0.7);
+            border: 1px solid rgba(33, 50, 58, 0.6);
+            color: #cfe9f0;
+            padding: 9px 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            backdrop-filter: blur(5px);
+        }
+
+        .btn-ghost:hover {
+            background: rgba(12, 22, 25, 0.9);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            border-color: var(--brand);
+            color: var(--brand);
+        }
+
+        .card-lite {
+            background: rgba(12, 20, 23, 0.7);
+            border: 1px solid rgba(34, 49, 58, 0.5);
+            border-radius: 16px;
+            padding: 15px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .card-lite:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            border-color: rgba(0, 240, 181, 0.3);
+        }
+
+        .card-lite h6 {
+            font-size: 16px;
+            color: var(--brand2);
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .footer {
+            color: #9ab5bb;
+            font-size: 13px;
+            padding: 15px 0;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .badge-soft {
+            background: rgba(41, 26, 73, 0.7);
+            color: #dfd7ff;
+            border: 1px solid rgba(58, 42, 99, 0.6);
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            backdrop-filter: blur(5px);
+        }
+        
+        /* Market colors */
+        .market-eu { border-left: 4px solid var(--eu); }
+        .market-gcc { border-left: 4px solid var(--gcc); }
+        .market-sea { border-left: 4px solid var(--sea); }
+        .market-ma { border-left: 4px solid var(--ma); }
+        .market-us { border-left: 4px solid var(--us); }
+        .market-tr { border-left: 4px solid var(--tr); }
+        .market-in { border-left: 4px solid var(--in); }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        section {
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        .kpi:nth-child(1) { animation-delay: 0.1s; }
+        .kpi:nth-child(2) { animation-delay: 0.2s; }
+        .kpi:nth-child(3) { animation-delay: 0.3s; }
+        .kpi:nth-child(4) { animation-delay: 0.4s; }
+
+        /* Responsive adjustments */
+        @media (max-width: 1200px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+            
+            .kpis {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .row-gap {
+                grid-template-columns: 1fr;
+            }
+            
+            .side {
+                position: relative;
+                top: auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .kpis {
+                grid-template-columns: 1fr;
+            }
+            
+            .topbar .d-flex {
+                flex-direction: column;
+                gap: 10px;
+                margin-top: 10px;
+            }
+        }
+        
+        /* DataTable styling */
+        .dataTables_wrapper {
+            color: var(--text);
+        }
+        
+        .dataTables_filter input {
+            background: rgba(20, 30, 40, 0.5);
+            border: 1px solid var(--line);
+            color: var(--text);
+            border-radius: 8px;
+            padding: 5px 10px;
+        }
+        
+        .dataTables_length select {
+            background: rgba(20, 30, 40, 0.5);
+            border: 1px solid var(--line);
+            color: var(--text);
+            border-radius: 8px;
+            padding: 5px;
+        }
+        
+        table.dataTable tbody tr {
+            background-color: rgba(15, 25, 30, 0.5);
+        }
+        
+        table.dataTable tbody tr:hover {
+            background-color: rgba(20, 35, 45, 0.7) !important;
+        }
+        
+        table.dataTable thead th {
+            background: rgba(20, 35, 45, 0.8);
+            color: var(--brand);
+            border-bottom: 1px solid var(--line);
+        }
+        
+        /* Chart container */
+        .chart-container {
+            position: relative;
+            height: 200px;
+            width: 100%;
+        }
+        
+        .form-control {
+            background: rgba(20, 30, 40, 0.5);
+            border: 1px solid var(--line);
+            color: var(--text);
+            border-radius: 8px;
+            padding: 8px 12px;
+        }
+        
+        .form-control:focus {
+            background: rgba(25, 40, 50, 0.7);
+            border-color: var(--brand);
+            box-shadow: 0 0 0 0.25rem rgba(0, 240, 181, 0.25);
+            color: var(--text);
+        }
+        
+        .form-select {
+            background: rgba(20, 30, 40, 0.5) url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%239ec2cc' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e") no-repeat right 0.75rem center/16px 12px;
+            border: 1px solid var(--line);
+            color: var(--text);
+            border-radius: 8px;
+            padding: 8px 12px;
+        }
+        
+        .form-range::-webkit-slider-thumb {
+            background: var(--brand);
+        }
+        
+        .form-range::-moz-range-thumb {
+            background: var(--brand);
+        }
+        
+        .market-label {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-right: 5px;
+        }
+        
+        .market-eu-label { background-color: var(--eu); }
+        .market-gcc-label { background-color: var(--gcc); }
+        .market-sea-label { background-color: var(--sea); }
+        .market-ma-label { background-color: var(--ma); }
+        .market-us-label { background-color: var(--us); }
+        .market-tr-label { background-color: var(--tr); }
+        .market-in-label { background-color: var(--in); }
+        
+        .retail-price {
+            font-weight: bold;
+            color: var(--brand2);
+        }
+        
+        .tax-rate {
+            font-weight: bold;
+            color: var(--accent2);
+        }
+        
+        .market-card {
+            border-top: 3px solid;
+            transition: transform 0.3s ease;
+        }
+        
+        .market-card:hover {
+            transform: translateY(-3px);
+        }
+        
+        .market-card.eu { border-color: var(--eu); }
+        .market-card.gcc { border-color: var(--gcc); }
+        .market-card.sea { border-color: var(--sea); }
+        .market-card.ma { border-color: var(--ma); }
+        .market-card.us { border-color: var(--us); }
+        .market-card.tr { border-color: var(--tr); }
+        .market-card.in { border-color: var(--in); }
+        
+        .market-icon {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .market-card.eu .market-icon { color: var(--eu); }
+        .market-card.gcc .market-icon { color: var(--gcc); }
+        .market-card.sea .market-icon { color: var(--sea); }
+        .market-card.ma .market-icon { color: var(--ma); }
+        .market-card.us .market-icon { color: var(--us); }
+        .market-card.tr .market-icon { color: var(--tr); }
+        .market-card.in .market-icon { color: var(--in); }
+    </style>
+</head>
+<body>
+<div class="topbar">
+    <div class="layout" style="padding:12px 20px">
+        <div class="brand">
+            <div class="logo">
+                <i class="bi bi-graph-up"></i>
+            </div>
+            <div>
+                <h1>لوحة تصدير التمور المصرية — V4 المتقدّم</h1>
+                <div class="sub">إعداد: <a href="https://www.linkedin.com/in/dr-mohamed-elassy/" target="_blank" rel="noopener">د محمد العاصي</a> • آخر تحديث: 28 يوليو 2025</div>
+            </div>
+        </div>
+        <div class="d-flex align-items-center gap-2 justify-content-end flex-wrap">
+            <span class="badge-soft"> د/ محمد العاصي - استشاري التجارة الدولية</span>
+            <button class="btn-ghost" onclick="window.print()"><i class="bi bi-printer"></i> طباعة/PDF</button>
+            <button class="btn-ghost" onclick="exportAll()"><i class="bi bi-download"></i> تصدير الجداول</button>
+        </div>
+    </div>
+</div>
+
+<div class="layout">
+    <!-- Sidebar -->
+    <aside class="side">
+        <h3><i class="bi bi-columns-gap"></i> أقسام اللوحة</h3>
+        <a class="navlink active" href="#exec"><i class="bi bi-file-earmark-bar-graph"></i> 1) الملف التنفيذي</a>
+        <a class="navlink" href="#global"><i class="bi bi-globe-americas"></i> 2) السوق العالمي</a>
+        <a class="navlink" href="#markets"><i class="bi bi-bar-chart-line"></i> 3) تحليل الأسواق</a>
+        <a class="navlink" href="#importers"><i class="bi bi-building"></i> 4) كبار المستوردين</a>
+        <a class="navlink" href="#compliance"><i class="bi bi-shield-check"></i> 5) الامتثال والجودة</a>
+        <a class="navlink" href="#logistics"><i class="bi bi-truck"></i> 6) الإمداد واللوجستيات</a>
+        <a class="navlink" href="#financials"><i class="bi bi-cash-stack"></i> 7) التوقعات المالية</a>
+        <a class="navlink" href="#sim"><i class="bi bi-calculator"></i> 8) مُحاكي السيناريوهات (عام)</a>
+        <a class="navlink" href="#b2b2c"><i class="bi bi-shop"></i> 9) مقارنة B2B مقابل B2C & FBA</a>
+        <a class="navlink" href="#risks"><i class="bi bi-exclamation-triangle"></i> 10) المخاطر</a>
+        <a class="navlink" href="#timeline"><i class="bi bi-calendar-event"></i> 11) الجدول الزمني</a>
+        <a class="navlink" href="#kpis"><i class="bi bi-speedometer"></i> 12) مؤشرات الأداء</a>
+        <a class="navlink" href="#sources"><i class="bi bi-journal-bookmark"></i> المراجع</a>
+    </aside>
+
+    <!-- Content -->
+    <main class="content">
+        <section id="exec">
+            <h2><i class="bi bi-file-earmark-bar-graph"></i> 1) الملف التنفيذي</h2>
+            <div class="kpis">
+                <div class="kpi">
+                    <div class="text-muted">هدف إيرادات السنة 3</div>
+                    <div class="stat">$12.8M</div>
+                    <div class="bar mt-2"><span style="width:75%"></span></div>
+                </div>
+                <div class="kpi">
+                    <div class="text-muted">حجم التصدير المستهدف</div>
+                    <div class="stat">8,000 طن</div>
+                    <div class="bar mt-2"><span style="width:80%"></span></div>
+                </div>
+                <div class="kpi">
+                    <div class="text-muted">هامش صافي مستهدف</div>
+                    <div class="stat">30%+</div>
+                    <div class="bar mt-2"><span style="width:60%"></span></div>
+                </div>
+                <div class="kpi">
+                    <div class="text-muted">نقطة التعادل</div>
+                    <div class="stat">≤ السنة 2</div>
+                    <div class="bar mt-2"><span style="width:45%"></span></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="global">
+            <h2><i class="bi bi-globe-americas"></i> 2) السوق العالمي للتمور</h2>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="card-lite">
+                        <h6>نظرة عامة</h6>
+                        <ul class="mb-1">
+                            <li>أوروبا: واردات ≈184 ألف طن وقيمة ≈€481م (2022).</li>
+                            <li>الولايات المتحدة: واردات تمور مرتفعة القيمة؛ التعرفة وفق HTS الفصل 8.</li>
+                            <li>المغرب: سوق منتج/مستورد موسمي؛ ذروة رمضان.</li>
+                        </ul>
+                        <div class="muted">* حدّث الأرقام من الروابط الرسمية في تبويب “المراجع”.</div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card-lite">
+                        <div class="chart-container">
+                            <canvas id="globalChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="markets">
+            <h2><i class="bi bi-bar-chart-line"></i> 3) تحليل الأسواق واختيارها</h2>
+            <div class="d-flex flex-wrap gap-2 my-2">
+                <div class="chip active" data-market="EU" onclick="toggleChip(this)">الاتحاد الأوروبي</div>
+                <div class="chip active" data-market="GCC" onclick="toggleChip(this)">الخليج</div>
+                <div class="chip active" data-market="SEA" onclick="toggleChip(this)">جنوب شرق آسيا</div>
+                <div class="chip active" data-market="TR" onclick="toggleChip(this)">تركيا</div>
+                <div class="chip active" data-market="IN" onclick="toggleChip(this)">الهند</div>
+                <div class="chip active" data-market="MA" onclick="toggleChip(this)">المغرب</div>
+                <div class="chip active" data-market="US" onclick="toggleChip(this)">الولايات المتحدة</div>
+            </div>
+            
+            <div class="row mt-3">
+                <div class="col-md-4 mb-3">
+                    <div class="card-lite market-card eu">
+                        <div class="market-icon"><i class="bi bi-flag"></i></div>
+                        <h5>الاتحاد الأوروبي</h5>
+                        <div class="mt-2">
+                            <div><span class="market-label market-eu-label">سعر التجزئة</span> <span class="retail-price">$8.5-12.5/كجم</span></div>
+                            <div><span class="market-label market-eu-label">الضرائب والرسوم</span> <span class="tax-rate">9-15%</span></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-3">
+                    <div class="card-lite market-card gcc">
+                        <div class="market-icon"><i class="bi bi-flag"></i></div>
+                        <h5>الخليج</h5>
+                        <div class="mt-2">
+                            <div><span class="market-label market-gcc-label">سعر التجزئة</span> <span class="retail-price">$6.0-10.0/كجم</span></div>
+                            <div><span class="market-label market-gcc-label">الضرائب والرسوم</span> <span class="tax-rate">0-5%</span></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-3">
+                    <div class="card-lite market-card sea">
+                        <div class="market-icon"><i class="bi bi-flag"></i></div>
+                        <h5>جنوب شرق آسيا</h5>
+                        <div class="mt-2">
+                            <div><span class="market-label market-sea-label">سعر التجزئة</span> <span class="retail-price">$7.0-9.5/كجم</span></div>
+                            <div><span class="market-label market-sea-label">الضرائب والرسوم</span> <span class="tax-rate">5-10%</span></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-3">
+                    <div class="card-lite market-card ma">
+                        <div class="market-icon"><i class="bi bi-flag"></i></div>
+                        <h5>المغرب</h5>
+                        <div class="mt-2">
+                            <div><span class="market-label market-ma-label">سعر التجزئة</span> <span class="retail-price">$5.5-8.0/كجم</span></div>
+                            <div><span class="market-label market-ma-label">الضرائب والرسوم</span> <span class="tax-rate">10-20%</span></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-3">
+                    <div class="card-lite market-card us">
+                        <div class="market-icon"><i class="bi bi-flag"></i></div>
+                        <h5>الولايات المتحدة</h5>
+                        <div class="mt-2">
+                            <div><span class="market-label market-us-label">سعر التجزئة</span> <span class="retail-price">$9.0-15.0/كجم</span></div>
+                            <div><span class="market-label market-us-label">الضرائب والرسوم</span> <span class="tax-rate">0-7%</span></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-3">
+                    <div class="card-lite market-card in">
+                        <div class="market-icon"><i class="bi bi-flag"></i></div>
+                        <h5>الهند</h5>
+                        <div class="mt-2">
+                            <div><span class="market-label market-in-label">سعر التجزئة</span> <span class="retail-price">$4.5-7.0/كجم</span></div>
+                            <div><span class="market-label market-in-label">الضرائب والرسوم</span> <span class="tax-rate">25-35%</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="table-responsive mt-3">
+                <table id="marketTable" class="table table-dark table-striped table-hover align-middle" style="width:100%">
+                    <thead><tr>
+                        <th>السوق</th><th>حجم الاستيراد (تقريبي)</th><th>التعرفة على مصر</th><th>نمو الطلب</th><th>تفضيلات المستهلك</th>
+                        <th>سعر التجزئة/كجم ($)</th>
+                        <th>الضرائب والرسوم %</th>
+                        <th>التوصية</th>
+                    </tr></thead>
+                    <tbody>
+                        <tr data-market="EU" class="market-eu"><td>الاتحاد الأوروبي</td><td>≈184 ألف طن / €481م (2022)</td><td>حسب HS/تفضيلات</td><td>≈5٪</td><td>عضوي/صحي؛ دقل نور/مجدول</td>
+                        <td>8.5 - 12.5</td><td>9 - 15%</td><td>أولوية 1 — قيمة مرتفعة</td></tr>
+                        <tr data-market="GCC" class="market-gcc"><td>الخليج (السعودية/الإمارات)</td><td>≈300 ألف طن</td><td>تفضيلية ضمن GAFTA</td><td>3–5٪</td><td>هدايا فاخرة + خام للصناعة</td>
+                        <td>6.0 - 10.0</td><td>0 - 5%</td><td>أولوية 2 — قرب جغرافي</td></tr>
+                        <tr data-market="SEA" class="market-sea"><td>جنوب شرق آسيا (ماليزيا/إندونيسيا)</td><td>60–90 ألف طن</td><td>منخفض/0٪</td><td>≈10٪</td><td>رمضان؛ حلال إلزامي بإندونيسيا</td>
+                        <td>7.0 - 9.5</td><td>5 - 10%</td><td>أولوية 1 — نمو قوي</td></tr>
+                        <tr data-market="TR" class="market-tr"><td>تركيا</td><td>≈65 ألف طن</td><td>0٪ (اتفاقية)</td><td>موسمي</td><td>سوق شعبي + مجدول</td>
+                        <td>5.0 - 8.0</td><td>10 - 18%</td><td>أولوية 2 — ميزة جمركية</td></tr>
+                        <tr data-market="IN" class="market-in"><td>الهند</td><td>≈490 ألف طن</td><td>≈30٪</td><td>5–6٪</td><td>حساسية سعرية عالية</td>
+                        <td>4.5 - 7.0</td><td>25 - 35%</td><td>أولوية 3 — شريحة فاخرة فقط</td></tr>
+                        <tr data-market="MA" class="market-ma"><td>المغرب</td><td>منتِج/مستورد موسمي</td><td>وفق HS/تفضيلات</td><td>مرتفع برمضان</td><td>شرائح شعبية + فاخر/مجدول</td>
+                        <td>5.5 - 8.0</td><td>10 - 20%</td><td>فرصة إقليمية واعدة</td></tr>
+                        <tr data-market="US" class="market-us"><td>الولايات المتحدة</td><td>واردات ≈$78.5م (2023)</td><td>تحقق من HTS 080410</td><td>مستقر/مرتفع للفاخرة</td><td>مجدول/عضوي؛ علامات خاصة</td>
+                        <td>9.0 - 15.0</td><td>0 - 7%</td><td>أولوية انتقائية — هوامش عالية</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="importers">
+            <h2><i class="bi bi-building"></i> 4) كبار المستوردين (موسع)</h2>
+            <div class="table-responsive">
+                <table id="impTable" class="table table-dark table-striped table-hover" style="width:100%">
+                    <thead><tr><th>السوق</th><th>الشركة</th><th>الدولة/المدينة</th><th>هاتف</th><th>بريد</th><th>الموقع</th><th>العنوان/ملاحظة</th></tr></thead>
+                    <tbody>
+                        <tr><td>USA</td><td>Nour Date Company, Inc.</td><td>Huntington Beach, CA</td><td>818-425-5282</td><td>—</td><td>—</td><td>7411 Count Cir., ORANGE, California 92647, US</td></tr>
+                        <tr><td>Canada</td><td>Taza Food Products Ltd</td><td>Mississauga, ON</td><td>(718) 333-5019</td><td>info@tazaproducts.com</td><td><a href="https://tazaproducts.com" target="_blank">tazaproducts.com</a></td><td>6880 Columbus Rd Unit 3, L5T 2G1</td></tr>
+                        <tr><td>USA</td><td>Food Partners Inc</td><td>Winter Haven, FL</td><td>(863) 298-8771</td><td>—</td><td><a href="https://foodpartners.com" target="_blank">foodpartners.com</a></td><td>340 W Central Ave Ste 200, 33880</td></tr>
+                        <tr><td>USA</td><td>G L Food Wholesale Inc</td><td>City Of Industry, CA</td><td>(626) 855-5391</td><td>Glfood@aol.com</td><td><a href="https://glfood.com" target="_blank">glfood.com</a></td><td>227 Hudson Ave 91744</td></tr>
+                        <tr><td>USA</td><td>Lrgistics</td><td>Atlanta, GA</td><td>(470) 947-3249</td><td>sales@lrgistics.com</td><td><a href="https://lrgistics.com" target="_blank">lrgistics.com</a></td><td>1 Clay Place 30354 (لوجستيات)</td></tr>
+                        <tr><td>USA</td><td>Sahal Wholesales Inc</td><td>St. Anthony, MN</td><td>(612) 707-8896</td><td>sahalwholesales@gmail.com</td><td><a href="https://sahalwholesales.com" target="_blank">sahalwholesales.com</a></td><td>3055 Old Hwy 8 Suite 216 55418</td></tr>
+                        <tr><td>USA</td><td>Hb Chemical Corp</td><td>Twinsburg, OH</td><td>(330) 920-8023</td><td>hbchemsocial@gmail.com</td><td><a href="https://hbchemical.com" target="_blank">hbchemical.com</a></td><td>1665 Enterprise Pkwy 44087 (شركة كيماويات)</td></tr>
+                        <tr><td>Argentina</td><td>Kasdorf S A</td><td>Buenos Aires, AR</td><td>+54 3327452134</td><td>—</td><td><a href="https://kasdorf.com.ar" target="_blank">kasdorf.com.ar</a></td><td>شركة أرجنتينية (غير أمريكية)</td></tr>
+                        <tr><td>Spain</td><td>Hellmann Worldwide Logistics Sa</td><td>Barcelona, ES</td><td>+34 932 643 870</td><td>via website</td><td><a href="https://hellmann.com" target="_blank">hellmann.com</a></td><td>مزود لوجستي (غير أمريكي)</td></tr>
+                        <tr><td>USA</td><td>Empire Dist Of N C Raleigh</td><td>Apex, NC</td><td>(919) 424-4200</td><td>Contact_us_RAL@empiredist.com</td><td><a href="https://empiredist.com" target="_blank">empiredist.com</a></td><td>1201 Burma Drive 27539</td></tr>
+                        <tr><td>Curacao</td><td>Yu Hua Hcc Trade B V</td><td>Willemstad, CW</td><td>+599 9 8880567</td><td>N/A</td><td><a href="https://yuhuacur.com" target="_blank">yuhuacur.com</a></td><td>شركة كوراكاو (غير أمريكية)</td></tr>
+                        <tr><td>USA</td><td>Golden Fortune Import & Export Co</td><td>Bayonne, NJ</td><td>(201) 823-0800</td><td>info@goldenfortuneusa.com</td><td><a href="https://goldenfortuneusa.com" target="_blank">goldenfortuneusa.com</a></td><td>55 Hook Rd 07002</td></tr>
+                        <tr><td>USA</td><td>United Product LLC</td><td>West Bridgewater, MA</td><td>(508) 587-6800</td><td>—</td><td><a href="https://unitedproductsllc.com" target="_blank">unitedproductsllc.com</a></td><td>1 Bert Drive, Suite #9 02379</td></tr>
+                        <tr><td>USA</td><td>Bernard Rochman Custom House Broker</td><td>Los Angeles, CA</td><td>(310) 215-9417</td><td>—</td><td>—</td><td>وسيط جمركي</td></tr>
+                        <tr><td>USA</td><td>Bakhtar Import And Export LLC</td><td>Lincoln, CA</td><td>(916) 693-7796</td><td>bakhtarexports@gmail.com</td><td>—</td><td>1356 Alberton Circle 95648</td></tr>
+                        <tr><td>Canada</td><td>Waterlink Logistics Canada Inc</td><td>Brampton, ON</td><td>+1-647-989-4427</td><td>captasif@waterlinkcanada.com</td><td><a href="https://waterlinkpak.com" target="_blank">waterlinkpak.com</a></td><td>شركة كندية (غير أمريكية)</td></tr>
+                        <tr><td>Ecuador</td><td>Msl Del Ecuador S A</td><td>Guayaquil, EC</td><td>593 2 2525941</td><td>info@mslcorporate.com.ec</td><td><a href="https://mslcorporate.com" target="_blank">mslcorporate.com</a></td><td>شركة إكوادورية (غير أمريكية)</td></tr>
+                        <tr><td>USA</td><td>Logic Link Group</td><td>Newport Beach, CA</td><td>(949) 753-1190</td><td>BAC.email@www.logiclink.com</td><td><a href="https://logiclink.com" target="_blank">logiclink.com</a></td><td>4701 Teller Avenue 92660</td></tr>
+                        <tr><td>USA</td><td>Skyline Freight</td><td>Jamaica, NY</td><td>(718) 995-2900</td><td>info@skylinefreight.com</td><td><a href="https://skylinett.com" target="_blank">skylinett.com</a></td><td>مزود لوجستي</td></tr>
+                        <tr><td>USA</td><td>Sli Global Logistics Inc</td><td>Des Plaines, IL</td><td>(847) 258-4059</td><td>ops@sliglobal.com</td><td><a href="https://sliglobal.com" target="_blank">sliglobal.com</a></td><td>مزود لوجستي</td></tr>
+                        <tr><td>USA</td><td>Farbest Brands</td><td>Park Ridge, NJ</td><td>(800) 897-6096</td><td>information@farbest.com</td><td><a href="https://farbest.com" target="_blank">farbest.com</a></td><td>One Maynard Drive Suite 3101 07656</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="d-flex gap-2 mt-2">
+                <button class="btn-ghost" id="impExport"><i class="bi bi-filetype-csv"></i> تصدير CSV</button>
+                <label class="btn-ghost mb-0"><i class="bi bi-upload"></i> استيراد CSV<input id="impImport" type="file" accept=".csv" hidden></label>
+            </div>
+        </section>
+
+        <section id="compliance">
+            <h2><i class="bi bi-shield-check"></i> 5) متطلبات الامتثال والجودة</h2>
+            <div class="row-gap">
+                <div class="card-lite"><h6>الاتحاد الأوروبي</h6><ul><li>شهادة صحية نباتية + تتبع المصدر.</li><li>حدود متبقيات المبيدات (MRLs) EU.</li><li>شهادة عضوية EU + وسم محلي.</li><li>أنظمة: ISO 22000 / BRC.</li></ul></div>
+                <div class="card-lite"><h6>دول الخليج</h6><ul><li>بطاقة عربية وفق GSO 9:2022.</li><li>شهادة حلال من جهة معترف بها (SFDA).</li><li>تواريخ إنتاج/انتهاء مطبوعة، فحوص منفذ.</li></ul></div>
+                <div class="card-lite"><h6>جنوب شرق آسيا</h6><ul><li>إندونيسيا: إلزام شهادة الحلال (BPJPH) مع تمديد لفئات محددة حسب تقارير FAS.</li><li>ماليزيا: JAKIM.</li></ul></div>
+                <div class="card-lite"><h6>الولايات المتحدة</h6><ul><li>ملصقات FDA للبيع بالتجزئة (Nutrition Facts/Allergens).</li><li>تحقق من HTS 080410 للتعرفة.</li></ul></div>
+                <div class="card-lite"><h6>المغرب</h6><ul><li>وسوم غذائية بالعربية/الفرنسية.</li><li>التفضيلات/التعرفة حسب الاتفاقيات السارية.</li></ul></div>
+            </div>
+        </section>
+
+        <section id="logistics">
+            <h2><i class="bi bi-truck"></i> 6) سلسلة الإمداد واللوجستيات</h2>
+            <div class="row-gap">
+                <div class="card-lite"><b>طرق الشحن:</b> بحري أساسي (مبرد صيفًا)، جوي للعاجل/العينات. موانئ: دمياط/الإسكندرية/بورسعيد.</div>
+                <div class="card-lite"><b>زمن العبور التقريبي:</b> أوروبا 5–12 يوم • جدة 3–4 أيام • دبي ~8 أيام • ماليزيا/إندونيسيا 12–20 يوم • الولايات المتحدة 20–35 يوم حسب الساحل.</div>
+                <div class="card-lite"><b>مرجع الأسعار:</b> Drewry WCI / Freightos FBX (تحديث أسبوعي) — أدخل القيم في تبويب “مؤشرات الشحن”.</div>
+            </div>
+        </section>
+
+        <section id="financials">
+            <h2><i class="bi bi-cash-stack"></i> 7) التوقعات المالية</h2>
+            <div class="row">
+                <div class="col-lg-7">
+                    <div class="chart-container">
+                        <canvas id="finChart"></canvas>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="card-lite">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div><div class="text-muted">إيرادات سنة 3</div><div class="h3 mb-0">$12.8M</div></div>
+                            <div style="width:120px;height:120px"><canvas id="marginChart"></canvas></div>
+                        </div>
+                        <div class="muted mt-2">تحسن الهامش مع وفورات الحجم وتحسين اللوجستيات.</div>
+                    </div>
+                </div>
+            </div>
+            <div class="table-responsive mt-3">
+                <table id="finTable" class="table table-dark table-striped table-hover" style="width:100%">
+                    <thead><tr><th>البند</th><th>سنة 1</th><th>سنة 2</th><th>سنة 3</th></tr></thead>
+                    <tbody>
+                        <tr><td>حجم التصدير (طن)</td><td>2,000</td><td>5,000</td><td>8,000</td></tr>
+                        <tr><td>سعر البيع ($/طن)</td><td>1,500</td><td>1,550</td><td>1,600</td></tr>
+                        <tr><td>الإيرادات ($)</td><td>3,000,000</td><td>7,750,000</td><td>12,800,000</td></tr>
+                        <tr><td>كلفة إنتاج/تعبئة ($/طن)</td><td>1,000</td><td>950</td><td>900</td></tr>
+                        <tr><td>شحن/تأمين ($/طن)</td><td>150</td><td>140</td><td>130</td></tr>
+                        <tr><td>تسويق ومبيعات ($)</td><td>200,000</td><td>300,000</td><td>400,000</td></tr>
+                        <tr class="table-success"><td><b>صافي الربح قبل الضريبة</b></td><td><b>$400,000</b></td><td><b>$1,875,000</b></td><td><b>$3,960,000</b></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="sim">
+            <h2><i class="bi bi-calculator"></i> 8) مُحاكي السيناريوهات (عام)</h2>
+            <div class="row g-3">
+                <div class="col-md-3"><div class="card-lite"><label class="form-label">الكمية الإجمالية (طن)</label><input id="s_qty" type="range" min="500" max="10000" step="100" class="form-range" value="5000"><div><span id="s_qty_v" class="pill">5,000</span></div></div></div>
+                <div class="col-md-3"><div class="card-lite"><label class="form-label">متوسط سعر البيع ($/طن)</label><input id="s_price" type="range" min="1000" max="2200" step="10" class="form-range" value="1550"><div><span id="s_price_v" class="pill">1,550</span></div></div></div>
+                <div class="col-md-3"><div class="card-lite"><label class="form-label">تكلفة FOB ($/طن)</label><input id="s_fob" type="range" min="700" max="1200" step="10" class="form-range" value="900"><div><span id="s_fob_v" class="pill">900</span></div></div></div>
+                <div class="col-md-3"><div class="card-lite"><label class="form-label">الشحن+التأمين ($/طن)</label><input id="s_freight" type="range" min="50" max="220" step="5" class="form-range" value="130"><div><span id="s_freight_v" class="pill">130</span></div></div></div>
+            </div>
+            <div class="row g-3 mt-1">
+                <div class="col-md-4">
+                    <div class="card-lite">
+                        <h6>التوزيع حسب السوق (%)</h6>
+                        <div class="d-flex flex-column gap-2">
+                            <div>EU <input id="s_w_eu" type="range" min="0" max="100" value="28" oninput="syncWeights()"> <span id="s_w_eu_v" class="pill">28%</span></div>
+                            <div>GCC <input id="s_w_gcc" type="range" min="0" max="100" value="27" oninput="syncWeights()"> <span id="s_w_gcc_v" class="pill">27%</span></div>
+                            <div>SEA <input id="s_w_sea" type="range" min="0" max="100" value="20" oninput="syncWeights()"> <span id="s_w_sea_v" class="pill">20%</span></div>
+                            <div>MA <input id="s_w_ma" type="range" min="0" max="100" value="10" oninput="syncWeights()"> <span id="s_w_ma_v" class="pill">10%</span></div>
+                            <div>US <input id="s_w_us" type="range" min="0" max="100" value="15" oninput="syncWeights()"> <span id="s_w_us_v" class="pill">15%</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-8">
+                    <div class="row g-3">
+                        <div class="col-md-6"><div class="card-lite"><h6>النتائج الرئيسية</h6><div>الإيراد: <b id="r_rev">$0</b></div><div>إجمالي التكلفة: <b id="r_cost">$0</b></div><div>الربح: <b id="r_profit">$0</b></div><div>الهامش: <b id="r_margin">0%</b></div></div></div>
+                        <div class="col-md-6"><div class="card-lite"><canvas id="mixChart" height="160"></canvas></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="b2b2c">
+            <h2><i class="bi bi-shop"></i> 9) مقارنة B2B (بالطن) مقابل B2C (سعر/علبة) + رسوم FBA</h2>
+            <div class="row g-3">
+                <div class="col-lg-6">
+                    <div class="card-lite">
+                        <h6>B2B بالجملة (بالطن)</h6>
+                        <div class="row g-2">
+                            <div class="col-6"><label class="form-label">سعر البيع ($/طن)</label><input id="b_b2b_price" class="form-control" type="number" step="1" value="1600"></div>
+                            <div class="col-6"><label class="form-label">تكلفة كاملة ($/طن)</label><input id="b_b2b_cost" class="form-control" type="number" step="1" value="1250"></div>
+                            <div class="col-6"><label class="form-label">الكمية (طن)</label><input id="b_b2b_qty" class="form-control" type="number" step="1" value="20"></div>
+                        </div>
+                        <div class="mt-2">الربح: <b id="b_b2b_profit">$0</b> — الهامش: <b id="b_b2b_margin">0%</b></div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card-lite">
+                        <h6>B2C عبر Amazon FBA</h6>
+                        <div class="row g-2">
+                            <div class="col-6"><label class="form-label">سوق أمازون</label>
+                                <select id="b_fba_market" class="form-select">
+                                    <option value="ae">Amazon.ae</option>
+                                    <option value="sa">Amazon.sa</option>
+                                    <option value="us" selected>Amazon.com</option>
+                                </select></div>
+                            <div class="col-6"><label class="form-label">سعر التجزئة ($/وحدة)</label><input id="b_fba_price" class="form-control" type="number" step="0.01" value="8.99"></div>
+                            <div class="col-6"><label class="form-label">وزن الوحدة (كجم)</label><input id="b_fba_weight" class="form-control" type="number" step="0.01" value="0.50"></div>
+                            <div class="col-6"><label class="form-label">تكلفة المنتج/وحدة ($)</label><input id="b_fba_cogs" class="form-control" type="number" step="0.01" value="3.00"></div>
+                            <div class="col-6"><label class="form-label">رسوم إحالة %</label><input id="b_fba_ref" class="form-control" type="number" step="0.1" value="15"></div>
+                            <div class="col-6"><label class="form-label">Fulfillment/وحدة ($)</label><input id="b_fba_full" class="form-control" type="number" step="0.01" value="3.20"></div>
+                            <div class="col-6"><label class="form-label">تخزين شهري/قدم³ ($)</label><input id="b_fba_storage" class="form-control" type="number" step="0.01" value="0.87"></div>
+                            <div class="col-6"><label class="form-label">حجم الوحدة (قدم³)</label><input id="b_fba_cuft" class="form-control" type="number" step="0.001" value="0.04"></div>
+                            <div class="col-6"><label class="form-label">PPC/إعلانات ($/وحدة)</label><input id="b_fba_ppc" class="form-control" type="number" step="0.01" value="0.60"></div>
+                            <div class="col-6"><label class="form-label">مرتجعات %</label><input id="b_fba_ret" class="form-control" type="number" step="0.1" value="2.0"></div>
+                            <div class="col-6"><label class="form-label">وحدات/شحنة</label><input id="b_fba_units" class="form-control" type="number" step="1" value="10000"></div>
+                        </div>
+                        <div class="mt-2">صافي الربح الإجمالي: <b id="b_fba_profit">$0</b> — الربح/وحدة: <b id="b_fba_unit">$0</b> — الهامش: <b id="b_fba_margin">0%</b></div>
+                        <div class="muted mt-1">* مرجع رسوم الإحالة حسب الفئة (غالبًا 15% لـGrocery؛ راجع صفحة الرسوم الرسمية لكل سوق).</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="risks">
+            <h2><i class="bi bi-exclamation-triangle"></i> 10) تقييم المخاطر وخطة التخفيف</h2>
+            <div class="table-responsive">
+                <table id="riskTable" class="table table-dark table-striped table-hover" style="width:100%">
+                    <thead><tr><th>الخطر</th><th>التخفيف</th></tr></thead>
+                    <tbody>
+                        <tr><td>تقلب العملة</td><td>تسعير بالدولار/اليورو؛ عقود تحوط؛ حسابات عملات صعبة</td></tr>
+                        <tr><td>سعر السوق/المنافسة</td><td>تمييز عضوي/مجدول؛ عقود سنوية؛ تنويع أسواق</td></tr>
+                        <tr><td>الموسمية/رمضان</td><td>تخزين مبرد 6–9 أشهر؛ جدولة مبكرة؛ مزيج أصناف</td></tr>
+                        <tr><td>الجودة والسلامة</td><td>مختبر معتمد؛ GAP؛ تبريد/تجميد؛ تأمين بحري</td></tr>
+                        <tr><td>اللوجستيات</td><td>عقود خطوط ملاحية؛ تتبع؛ هامش زمني؛ مستشعرات حرارة</td></tr>
+                        <tr><td>التنظيم/السياسة</td><td>رصد تشريعات؛ تنويع جغرافي؛ جمعيات مصدرين</td></tr>
+                        <tr><td>التمويل/السيولة</td><td>اعتمادات مستندية؛ دفعات مقدمة؛ تمويل صادرات مدعوم</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="timeline">
+            <h2><i class="bi bi-calendar-event"></i> 11) الجدول الزمني (Gantt)</h2>
+            <div class="gantt mt-2">
+                <div class="h"></div>
+                <div class="h">ش1</div><div class="h">ش2</div><div class="h">ش3</div><div class="h">ش4</div><div class="h">ش5</div><div class="h">ش6</div><div class="h">ش7</div><div class="h">ش8</div>
+                <div class="row"><div>تحديث دراسة السوق</div><div class="task" style="grid-column:2/4"></div></div>
+                <div class="row"><div>الشهادات (G.A.P/حلال/عضوي)</div><div class="task" style="grid-column:2/6"></div></div>
+                <div class="row"><div>تصميم العلامة والعبوات</div><div class="task" style="grid-column:3/5"></div></div>
+                <div class="row"><div>تفاوض المبيعات والعينات</div><div class="task" style="grid-column:4/6"></div></div>
+                <div class="row"><div>تجهيز المخزن المبرد</div><div class="task" style="grid-column:3/6"></div></div>
+                <div class="row"><div>الفرز والتعبئة</div><div class="task" style="grid-column:5/6"></div></div>
+                <div class="row"><div>الشحن الأول</div><div class="task" style="grid-column:6/7"></div></div>
+                <div class="row"><div>التقييم والتحسين</div><div class="task" style="grid-column:7/9"></div></div>
+            </div>
+            <div class="muted mt-1">يفترض البدء في أكتوبر 2025 وشحن قبل رمضان 2026 — عدّل الفترات حسب التنفيذ.</div>
+        </section>
+
+        <section id="kpis">
+            <h2><i class="bi bi-speedometer"></i> 12) مؤشرات الأداء (KPIs)</h2>
+            <div class="row-gap">
+                <div class="card-lite">
+                    <table id="kpiTable" class="table table-dark table-striped table-hover" style="width:100%">
+                        <thead><tr><th>المؤشر</th><th>التعريف</th><th>الهدف</th></tr></thead>
+                        <tbody>
+                            <tr><td>التكلفة/طن</td><td>إجمالي التكلفة ÷ الكمية</td><td>≤ 1,100$ بحلول السنة 3</td></tr>
+                            <tr><td>زمن دورة التوريد</td><td>طلب → تسليم (أيام)</td><td>30 يومًا بحلول السنة 3</td></tr>
+                            <tr><td>التسليم في الوقت</td><td>% الشحنات في الموعد</td><td>≥ 95%</td></tr>
+                            <tr><td>نسبة الرفض</td><td>% شحنات مرفوضة</td><td>&lt; 2%</td></tr>
+                            <tr><td>الإيرادات</td><td>قيمة مبيعات التصدير</td><td>$12M في السنة 3</td></tr>
+                            <tr><td>هامش الربح</td><td>صافي/إيرادات</td><td>≥ 30% بحلول السنة 3</td></tr>
+                            <tr><td>حصة السوق</td><td>صادراتنا/واردات السوق</td><td>5% أوروبا/آسيا/أمريكا</td></tr>
+                            <tr><td>أسواق جديدة</td><td>عدد الأسواق المضافة</td><td>≥ 2 سنويًا</td></tr>
+                            <tr><td>الامتثال</td><td>عدد المخالفات</td><td>0</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="card-lite"><canvas id="kpiChart" height="180"></canvas></div>
+            </div>
+        </section>
+
+        <section id="sources">
+            <h2><i class="bi bi-journal-bookmark"></i> المراجع والروابط الرسمية</h2>
+            <ul class="mb-1">
+                <li><a href="https://www.cbi.eu/market-information/processed-fruit-vegetables-edible-nuts/dates-0/market-potential" target="_blank" rel="noopener">CBI — سوق أوروبا للتمور</a></li>
+                <li><a href="https://terminal.freightos.com/freightos-baltic-index-global-container-pricing-index/" target="_blank" rel="noopener">Freightos FBX — مؤشر أسعار الحاويات</a></li>
+                <li><a href="https://www.drewry.co.uk/trackers-and-indices/latest-trackers-and-indices/world-container-index-assessed-by-drewry" target="_blank" rel="noopener">Drewry WCI — مؤشر أسعار الحاويات</a></li>
+                <li><a href="https://hts.usitc.gov/" target="_blank" rel="noopener">USITC HTS — التعرفة الأمريكية (HS 080410)</a></li>
+                <li><a href="https://bpjph.halal.go.id/en/detail/phasing-period-ends-halal-certification-obligation-takes-effect-starting-october-18-2024/" target="_blank" rel="noopener">BPJPH — إلزام الحلال (إندونيسيا)</a></li>
+                <li><a href="https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Indonesia+Grants+Two-Year+Extension+for+Mandatory+Halal+Certification+for+Food+and+Beverage+Products+with+Caveats_Jakarta_Indonesia_ID2024-0031.pdf" target="_blank" rel="noopener">USDA FAS — تمديد لفئات محددة</a></li>
+                <li><a href="https://www.gso.org.sa/store/standards/GSO%3A810825/GSO%209%3A2022?lang=en" target="_blank" rel="noopener">GSO 9:2022 — بطاقات الأغذية</a></li>
+                <li><a href="https://sellercentral.amazon.com/help/hub/reference/external/G200336920?locale=en-US" target="_blank" rel="noopener">Amazon Seller Central — رسوم الإحالة</a></li>
+            </ul>
+            <div class="muted">حدّث الأرقام دوريًا قبل التسعير والشحن.</div>
+        </section>
+
+        <div class="footer">
+            <div>إعداد: <a href="https://www.linkedin.com/in/dr-mohamed-elassy/" target="_blank">د. محمد العاصي</a> - استشاري التجارة الدولية</div>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="bi bi-linkedin"></i>
+                    <a href="https://www.linkedin.com/in/dr-mohamed-elassy/" target="_blank">LinkedIn</a>
+                </div>
+                <div class="contact-item">
+                    <i class="bi bi-telephone"></i>
+                    <a href="tel:00201020922835">00201020922835</a>
+                </div>
+                <div class="contact-item">
+                    <i class="bi bi-envelope"></i>
+                    <a href="mailto:mohamed.elassy87@gmail.com">البريد الإلكتروني</a>
+                </div>
+            </div>
+            <div class="mt-2">© لوحة تفاعلية قابلة للطباعة والحفظ PDF. تعمل مباشرةً على أي متصفّح حديث.</div>
+        </div>
+    </main>
+</div>
+
+<!-- JS Libraries -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.2/js/dataTables.buttons.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.bootstrap5.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.html5.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.print.min.js"></script>
+<script src="https://cdn.datatables.net/plug-ins/1.13.6/i18n/ar.json"></script>
+
+<script>
+// Navigation highlight
+const links = [...document.querySelectorAll('.side .navlink')];
+const secs = [...document.querySelectorAll('main section')];
+const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+        if (e.isIntersecting) {
+            links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+        }
+    });
+}, { rootMargin: "-65% 0px -30% 0px" });
+secs.forEach(s => io.observe(s));
+
+// Helper to init DataTables
+function initDT(selector) {
+    return $(selector).DataTable({
+        language: { url: 'https://cdn.datatables.net/plug-ins/1.13.6/i18n/ar.json' },
+        dom: 'Bfrtip',
+        buttons: [
+            { extend: 'csvHtml5', text: '<i class="bi bi-filetype-csv"></i> تصدير CSV' },
+            { extend: 'print', text: '<i class="bi bi-printer"></i> طباعة' }
+        ],
+        pageLength: 8
+    });
+}
+let dtMarket, dtImp, dtRisk, dtKPI, dtFin;
+
+$(document).ready(function () {
+    dtMarket = initDT('#marketTable');
+    dtImp = initDT('#impTable');
+    dtRisk = initDT('#riskTable');
+    dtKPI = initDT('#kpiTable');
+    dtFin = initDT('#finTable');
+
+    window.exportAll = function () {
+        dtMarket.button(0).trigger();
+        dtImp.button(0).trigger();
+        dtFin.button(0).trigger();
+    };
+
+    // Charts initialization
+    // Global chart
+    new Chart(document.getElementById('globalChart'), {
+        type: 'bar',
+        data: {
+            labels: ['أوروبا', 'الولايات المتحدة', 'المغرب', 'تركيا', 'جنوب شرق آسيا'],
+            datasets: [{
+                label: 'حجم الاستيراد (ألف طن)',
+                data: [184, 78.5, 9.4, 65, 75],
+                backgroundColor: [
+                    'rgba(0, 240, 181, 0.7)',
+                    'rgba(255, 209, 102, 0.7)',
+                    'rgba(167, 139, 250, 0.7)',
+                    'rgba(255, 77, 109, 0.7)',
+                    'rgba(158, 194, 204, 0.7)'
+                ],
+                borderColor: [
+                    'rgba(0, 240, 181, 1)',
+                    'rgba(255, 209, 102, 1)',
+                    'rgba(167, 139, 250, 1)',
+                    'rgba(255, 77, 109, 1)',
+                    'rgba(158, 194, 204, 1)'
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: 'ألف طن'
+                    }
+                }
+            }
+        }
+    });
+    
+    // Financial chart
+    new Chart(document.getElementById('finChart'), {
+        type: 'bar',
+        data: {
+            labels: ['سنة 1', 'سنة 2', 'سنة 3'],
+            datasets: [
+                {
+                    label: 'الإيرادات ($)',
+                    data: [3000000, 7750000, 12800000],
+                    backgroundColor: 'rgba(0, 240, 181, 0.7)'
+                },
+                {
+                    label: 'إجمالي التكاليف ($)',
+                    data: [2600000, 5875000, 8840000],
+                    backgroundColor: 'rgba(255, 209, 102, 0.7)'
+                },
+                {
+                    label: 'الربح ($)',
+                    data: [400000, 1875000, 3960000],
+                    backgroundColor: 'rgba(167, 139, 250, 0.7)'
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        callback: function(value) {
+                            return value >= 1000000 ? (value/1000000).toFixed(1) + 'M' : value;
+                        }
+                    }
+                }
+            }
+        }
+    });
+    
+    // Margin chart
+    new Chart(document.getElementById('marginChart'), {
+        type: 'doughnut',
+        data: {
+            labels: ['الهامش', 'التكاليف'],
+            datasets: [{
+                data: [31, 69],
+                backgroundColor: [
+                    'rgba(0, 240, 181, 0.7)',
+                    'rgba(255, 209, 102, 0.7)'
+                ],
+                borderColor: [
+                    'rgba(0, 240, 181, 1)',
+                    'rgba(255, 209, 102, 1)'
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            cutout: '70%'
+        }
+    });
+    
+    // KPI chart
+    new Chart(document.getElementById('kpiChart'), {
+        type: 'bar',
+        data: {
+            labels: ['التكلفة/طن', 'زمن الدورة', 'التسليم بالموعد', 'الرفض', 'الهامش'],
+            datasets: [{
+                label: 'الإنجاز %',
+                data: [58, 40, 65, 80, 60],
+                backgroundColor: 'rgba(0, 240, 181, 0.7)'
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                x: {
+                    beginAtZero: true,
+                    max: 100,
+                    ticks: {
+                        callback: function(value) {
+                            return value + '%';
+                        }
+                    }
+                }
+            }
+        }
+    });
+    
+    // Mix chart for simulator
+    const mixCtx = document.getElementById('mixChart');
+    const mixChart = new Chart(mixCtx, {
+        type: 'pie',
+        data: {
+            labels: ['EU', 'GCC', 'SEA', 'MA', 'US'],
+            datasets: [{
+                data: [28, 27, 20, 10, 15],
+                backgroundColor: [
+                    'rgba(0, 240, 181, 0.7)',
+                    'rgba(255, 209, 102, 0.7)',
+                    'rgba(167, 139, 250, 0.7)',
+                    'rgba(255, 77, 109, 0.7)',
+                    'rgba(158, 194, 204, 0.7)'
+                ],
+                borderColor: [
+                    'rgba(0, 240, 181, 1)',
+                    'rgba(255, 209, 102, 1)',
+                    'rgba(167, 139, 250, 1)',
+                    'rgba(255, 77, 109, 1)',
+                    'rgba(158, 194, 204, 1)'
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }
+    });
+    
+    // Simulator calculations
+    function format(n, fd = 0) {
+        return n.toLocaleString('en-US', { maximumFractionDigits: fd });
+    }
+    
+    function recalcGeneral() {
+        const qty = parseFloat($('#s_qty').val()) || 0;
+        const price = parseFloat($('#s_price').val()) || 0;
+        const fob = parseFloat($('#s_fob').val()) || 0;
+        const freight = parseFloat($('#s_freight').val()) || 0;
+        const w = [
+            parseInt($('#s_w_eu').val()),
+            parseInt($('#s_w_gcc').val()),
+            parseInt($('#s_w_sea').val()),
+            parseInt($('#s_w_ma').val()),
+            parseInt($('#s_w_us').val())
+        ];
+        
+        const sum = w.reduce((a, b) => a + b, 0) || 1;
+        const normalizedWeights = w.map(x => Math.round(100 * x / sum));
+        
+        mixChart.data.datasets[0].data = normalizedWeights;
+        mixChart.update();
+        
+        const unitCost = fob + freight;
+        const revenue = qty * price;
+        const cost = qty * unitCost;
+        const profit = revenue - cost;
+        const margin = revenue > 0 ? (profit / revenue * 100) : 0;
+        
+        $('#s_qty_v').text(format(qty));
+        $('#s_price_v').text(format(price));
+        $('#s_fob_v').text(format(fob));
+        $('#s_freight_v').text(format(freight));
+        
+        $('#r_rev').text('$' + format(revenue));
+        $('#r_cost').text('$' + format(cost));
+        $('#r_profit').text('$' + format(profit));
+        $('#r_margin').text(margin.toFixed(1) + '%');
+    }
+    
+    // B2B vs B2C calculations
+    function recalcB2B() {
+        const price = parseFloat($('#b_b2b_price').val()) || 0;
+        const cost = parseFloat($('#b_b2b_cost').val()) || 0;
+        const qty = parseFloat($('#b_b2b_qty').val()) || 0;
+        
+        const profit = (price - cost) * qty;
+        const margin = price > 0 ? ((price - cost) / price * 100) : 0;
+        
+        $('#b_b2b_profit').text('$' + format(profit));
+        $('#b_b2b_margin').text(margin.toFixed(1) + '%');
+    }
+    
+    function recalcB2C() {
+        const price = parseFloat($('#b_fba_price').val()) || 0;
+        const cogs = parseFloat($('#b_fba_cogs').val()) || 0;
+        const weight = parseFloat($('#b_fba_weight').val()) || 0;
+        const refFee = parseFloat($('#b_fba_ref').val()) || 0;
+        const fulfillment = parseFloat($('#b_fba_full').val()) || 0;
+        const storage = parseFloat($('#b_fba_storage').val()) || 0;
+        const cuft = parseFloat($('#b_fba_cuft').val()) || 0;
+        const ppc = parseFloat($('#b_fba_ppc').val()) || 0;
+        const returns = parseFloat($('#b_fba_ret').val()) || 0;
+        const units = parseFloat($('#b_fba_units').val()) || 0;
+        
+        // Calculate fees per unit
+        const refFeeAmount = price * (refFee / 100);
+        const storageCost = storage * cuft * 3; // Assume 3 months storage
+        const returnsCost = (price * (returns / 100));
+        
+        const totalCostPerUnit = cogs + refFeeAmount + fulfillment + storageCost + ppc + returnsCost;
+        const profitPerUnit = price - totalCostPerUnit;
+        const totalProfit = profitPerUnit * units;
+        const margin = price > 0 ? (profitPerUnit / price * 100) : 0;
+        
+        $('#b_fba_profit').text('$' + format(totalProfit));
+        $('#b_fba_unit').text('$' + profitPerUnit.toFixed(2));
+        $('#b_fba_margin').text(margin.toFixed(1) + '%');
+    }
+    
+    // Initialize simulators
+    recalcGeneral();
+    recalcB2B();
+    recalcB2C();
+    
+    // Event listeners
+    $('#s_qty, #s_price, #s_fob, #s_freight').on('input', recalcGeneral);
+    window.syncWeights = function() { recalcGeneral(); };
+    
+    $('#b_b2b_price, #b_b2b_cost, #b_b2b_qty').on('input', recalcB2B);
+    $('#b_fba_price, #b_fba_cogs, #b_fba_weight, #b_fba_ref, #b_fba_full, #b_fba_storage, #b_fba_cuft, #b_fba_ppc, #b_fba_ret, #b_fba_units').on('input', recalcB2C);
+    
+    // Initialize other components
+    function toggleChip(element) {
+        element.classList.toggle('active');
+    }
+    
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            document.querySelector(this.getAttribute('href')).scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+    });
+});
+</script>
+</body>
+</html>
